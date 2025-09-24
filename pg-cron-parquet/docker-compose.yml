@@ -1,0 +1,12 @@
+services:
+  postgres:
+    image: pg-cron-parquet-optimized:latest
+    ports:
+      - "5496:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: demo
+    volumes:
+      - ./data:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d
